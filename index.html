@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicXplorer // Master de Formación Ciudadana</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1e1e2e; }
+        ::-webkit-scrollbar-thumb { background: #585b70; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#0f0f16] text-[#cdd6f4] h-full flex flex-col antialiased">
+
+    <header class="bg-[#181825] border-b border-[#313244] px-4 py-3 sticky top-0 z-50 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-2 cursor-pointer" onclick="switchTab('dashboard')">
+            <div class="bg-gradient-to-tr from-[#cba6f7] to-[#89b4fa] p-2 rounded-xl text-[#11111b] font-bold">
+                <i class="fa-solid fa-gavel"></i>
+            </div>
+            <span class="heading-font text-xl font-bold tracking-tight bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] bg-clip-text text-transparent">CivicXplorer</span>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+            <div class="bg-[#1e1e2e] border border-[#313244] px-3 py-1.5 rounded-full flex items-center space-x-2 shadow-inner">
+                <i class="fa-solid fa-fire text-[#fab387]" id="streak-icon"></i>
+                <span class="text-sm font-bold text-[#fab387]" id="stat-streak">0 Días</span>
+            </div>
+            <div class="bg-[#1e1e2e] border border-[#313244] px-3 py-1.5 rounded-full flex items-center space-x-2 shadow-inner">
+                <i class="fa-solid fa-bolt text-[#f9e2af]"></i>
+                <span class="text-sm font-bold text-[#f9e2af]" id="stat-xp">0 XP</span>
+            </div>
+            <div class="bg-[#1e1e2e] border border-[#313244] px-3 py-1.5 rounded-full flex items-center space-x-2 shadow-inner">
+                <i class="fa-solid fa-trophy text-[#a6e3a1]"></i>
+                <span class="text-sm font-bold text-[#a6e3a1]" id="stat-score">Nota: --</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-md w-full mx-auto p-4 pb-24 overflow-y-auto">
+        
+        <section id="tab-dashboard" class="space-y-6">
+            <div class="bg-gradient-to-br from-[#1e1e2e] to-[#252538] border border-[#313244] p-5 rounded-2xl relative overflow-hidden shadow-xl">
+                <div class="absolute -right-8 -bottom-8 text-[#313244] text-9xl opacity-20 transform -rotate-12 pointer-events-none">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold text-[#f5c2e7] heading-font mb-1">¡Hola, Francisca! 👋</h1>
+                <p class="text-sm text-[#a6adc8] mb-4">Tienes un examen importante a la vuelta de la esquina. Vamos a hackear el temario juntos de forma inteligente.</p>
+                
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span class="text-[#89b4fa]" id="level-title">Nivel 1: Postulante Cívico</span>
+                        <span class="text-[#a6adc8]" id="xp-fraction">0 / 500 XP</span>
+                    </div>
+                    <div class="w-full bg-[#11111b] h-3 rounded-full overflow-hidden border border-[#313244]">
+                        <div id="dashboard-xp-bar" class="bg-gradient-to-r from-[#cba6f7] to-[#89b4fa] h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="heading-font text-lg font-bold text-[#f5e0dc] tracking-wide uppercase px-1"><i class="fa-solid fa-layer-group mr-2 text-[#89b4fa]"></i>Módulos de Estudio</h2>
+            <div class="grid grid-cols-1 gap-4" id="modules-container">
+                
+                <div onclick="loadModule(0)" class="bg-[#1e1e2e] hover:bg-[#252538] border border-[#313244] p-4 rounded-xl flex justify-between items-center cursor-pointer transition transform active:scale-98 shadow-md">
+                    <div class="space-y-1 pr-2">
+                        <span class="text-[10px] uppercase font-black text-[#89b4fa] tracking-wider">Módulo 1 // Conceptos Clave</span>
+                        <h3 class="heading-font font-bold text-sm text-[#f5eff5]">Estado vs. Nación: El Hack Mental</h3>
+                    </div>
+                    <div class="bg-[#313244] p-2 rounded-lg text-[#a6e3a1] flex-shrink-0 flex items-center justify-center w-8 h-8">
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </div>
+                </div>
+
+                <div onclick="loadModule(1)" class="bg-[#1e1e2e] hover:bg-[#252538] border border-[#313244] p-4 rounded-xl flex justify-between items-center cursor-pointer transition transform active:scale-98 shadow-md">
+                    <div class="space-y-1 pr-2">
+                        <span class="text-[10px] uppercase font-black text-[#89b4fa] tracking-wider">Módulo 2 // Institucionalidad</span>
+                        <h3 class="heading-font font-bold text-sm text-[#f5eff5]">Imperio de la Ley: Las Bases del Estado de Derecho</h3>
+                    </div>
+                    <div class="bg-[#313244] p-2 rounded-lg text-[#a6e3a1] flex-shrink-0 flex items-center justify-center w-8 h-8">
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </div>
+                </div>
+
+                <div onclick="loadModule(2)" class="bg-[#1e1e2e] hover:bg-[#252538] border border-[#313244] p-4 rounded-xl flex justify-between items-center cursor-pointer transition transform active:scale-98 shadow-md">
+                    <div class="space-y-1 pr-2">
+                        <span class="text-[10px] uppercase font-black text-[#89b4fa] tracking-wider">Módulo 3 // Derechos Humanos</span>
+                        <h3 class="heading-font font-bold text-sm text-[#f5eff5]">Garantías Constitucionales y Mecanismos de Amparo</h3>
+                    </div>
+                    <div class="bg-[#313244] p-2 rounded-lg text-[#a6e3a1] flex-shrink-0 flex items-center justify-center w-8 h-8">
+                        <i class="fa-solid fa-play text-xs"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="bg-[#11111b] border-2 border-dashed border-[#f38ba8] p-5 rounded-2xl text-center space-y-3 cursor-pointer hover:bg-[#181825] transition" onclick="switchTab('simulator')">
+                <div class="w-12 h-12 bg-rgba shadow-lg rounded-xl flex items-center justify-center mx-auto text-[#f38ba8] text-xl bg-[#f38ba8]/10">
+                    <i class="fa-solid fa-stopwatch"></i>
+                </div>
+                <h3 class="heading-font font-bold text-lg text-[#f5eff5]">Simulador de Calificación Máxima</h3>
+                <p class="text-xs text-[#a6adc8] max-w-xs mx-auto">Prueba cronometrada real con feedback predictivo de tu nota escolar (Escala de 1.0 a 7.0 con exigencia al 60%).</p>
+            </div>
+        </section>
+
+        <section id="tab-storytelling" class="hidden space-y-6">
+            <div class="flex items-center space-x-3">
+                <button onclick="switchTab('dashboard')" class="bg-[#1e1e2e] hover:bg-[#313244] border border-[#313244] text-[#cdd6f4] p-2.5 rounded-xl transition cursor-pointer">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div>
+                    <span class="text-xs font-bold text-[#cba6f7] uppercase tracking-widest" id="story-module-tag">Módulo 01</span>
+                    <h2 class="heading-font text-xl font-bold text-[#f5eff5]" id="story-title">Cargando Título...</h2>
+                </div>
+            </div>
+
+            <div class="bg-[#1e1e2e] border border-[#313244] p-5 rounded-2xl space-y-4 shadow-xl text-[#cdd6f4]" id="story-content">
+                </div>
+
+            <button id="btn-story-next" class="w-full bg-gradient-to-r from-[#89b4fa] to-[#b4befe] text-[#11111b] font-bold py-3.5 px-4 rounded-xl shadow-lg transition active:scale-98 flex justify-between items-center cursor-pointer">
+                <span>Entendido, ¡ir al desafío rápido!</span>
+                <i class="fa-solid fa-rocket"></i>
+            </button>
+        </section>
+
+        <section id="tab-challenge" class="hidden space-y-6">
+            <div class="w-full bg-[#1e1e2e] h-2 rounded-full overflow-hidden">
+                <div id="challenge-progress" class="bg-[#a6e3a1] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div class="bg-[#1e1e2e] border border-[#313244] p-5 rounded-2xl relative overflow-hidden shadow-xl space-y-4">
+                <span class="bg-[#f9e2af]/10 border border-[#f9e2af]/20 text-[#f9e2af] text-xs font-bold px-3 py-1 rounded-full inline-block">
+                    <i class="fa-solid fa-brain mr-1"></i> Desafío de Retención Activa
+                </span>
+                <h3 class="heading-font text-lg font-bold" id="challenge-question">Pregunta de prueba...</h3>
+                
+                <div class="grid grid-cols-1 gap-3 pt-2" id="challenge-options">
+                    </div>
+            </div>
+
+            <div id="challenge-feedback" class="hidden p-4 rounded-xl border space-y-2">
+                <div class="flex items-center space-x-2 font-bold text-sm" id="feedback-status-title"></div>
+                <p class="text-xs text-[#cdd6f4] leading-relaxed" id="feedback-explanation"></p>
+                <button id="btn-challenge-next" class="mt-2 w-full bg-[#313244] hover:bg-[#45475a] border border-[#45475a] font-semibold text-sm py-2 px-4 rounded-lg transition text-[#cdd6f4] cursor-pointer">
+                    Continuar aventura <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="tab-simulator" class="hidden space-y-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <button onclick="switchTab('dashboard')" class="bg-[#1e1e2e] hover:bg-[#313244] border border-[#313244] p-2.5 rounded-xl text-[#cdd6f4] cursor-pointer">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <h2 class="heading-font text-xl font-bold text-[#f38ba8]">Simulador de Examen</h2>
+                </div>
+                <div class="bg-[#f38ba8]/10 text-[#f38ba8] font-mono font-bold px-3 py-1.5 rounded-xl border border-[#f38ba8]/20 flex items-center space-x-2" id="sim-timer-box">
+                    <i class="fa-solid fa-clock"></i>
+                    <span id="sim-timer">05:00</span>
+                </div>
+            </div>
+
+            <div id="sim-start-panel" class="bg-[#1e1e2e] border border-[#313244] p-6 rounded-2xl text-center space-y-4 shadow-xl">
+                <p class="text-sm text-[#a6adc8]">Este simulador replicará la presión de una prueba real chilena sobre **Estado de Derecho, Democracia y DDHH** con 5 preguntas complejas de selección única extraídas de las pautas de evaluación.</p>
+                <div class="bg-[#11111b] p-4 rounded-xl text-left border border-[#313244] space-y-2">
+                    <div class="text-xs font-bold text-[#89b4fa] uppercase">Condiciones del reto:</div>
+                    <ul class="text-xs space-y-1.5 text-[#a6adc8]">
+                        <li><i class="fa-solid fa-check text-[#a6e3a1] mr-1"></i> Temporizador global activo (5 minutos totales).</li>
+                        <li><i class="fa-solid fa-check text-[#a6e3a1] mr-1"></i> Sin feedback inmediato (se procesa todo al finalizar).</li>
+                        <li><i class="fa-solid fa-check text-[#a6e3a1] mr-1"></i> Cálculo de nota a escala chilena tradicional (Exigencia 60%).</li>
+                    </ul>
+                </div>
+                <button onclick="startSimulator()" class="w-full bg-[#f38ba8] text-[#11111b] font-bold py-3.5 px-4 rounded-xl shadow-lg transition active:scale-98 cursor-pointer">
+                    Iniciar Simulación Oficial
+                </button>
+            </div>
+
+            <div id="sim-play-panel" class="hidden bg-[#1e1e2e] border border-[#313244] p-5 rounded-2xl space-y-4 shadow-xl">
+                <div class="flex justify-between text-xs text-[#a6adc8]">
+                    <span id="sim-question-number">Pregunta 1 de 5</span>
+                    <span class="text-[#f9e2af]" id="sim-question-weight">Dificultad: Evaluación Formativa</span>
+                </div>
+                <h3 class="heading-font text-base font-bold text-[#f5e0dc]" id="sim-question-text">Pregunta...</h3>
+                <div class="grid grid-cols-1 gap-3 pt-2" id="sim-options-box">
+                    </div>
+            </div>
+
+            <div id="sim-result-panel" class="hidden bg-[#1e1e2e] border border-[#313244] p-6 rounded-2xl text-center space-y-6 shadow-xl">
+                <h3 class="heading-font text-2xl font-extrabold text-[#a6e3a1]">Análisis de Rendimiento</h3>
+                
+                <div class="w-32 h-32 rounded-full border-4 flex flex-col justify-center items-center mx-auto shadow-inner bg-[#11111b]" id="sim-score-circle">
+                    <span class="text-xs text-[#a6adc8] font-bold uppercase tracking-wider">Tu Nota</span>
+                    <span class="text-4xl font-black heading-font" id="sim-final-grade">1.0</span>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-sm font-semibold" id="sim-verdict-title">Procesando veredicto...</p>
+                    <p class="text-xs text-[#a6adc8]" id="sim-verdict-desc">...</p>
+                </div>
+
+                <button onclick="switchTab('dashboard')" class="w-full bg-[#313244] hover:bg-[#45475a] border border-[#45475a] font-bold py-3 px-4 rounded-xl text-[#cdd6f4] transition cursor-pointer">
+                    Volver al Panel de Módulos
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-[#11111b] border-t border-[#313244] py-2 px-6 flex justify-around items-center z-50 shadow-2xl max-w-md mx-auto rounded-t-2xl">
+        <button onclick="switchTab('dashboard')" class="flex flex-col items-center space-y-1 text-sm font-semibold text-[#89b4fa] cursor-pointer" id="nav-dashboard">
+            <i class="fa-solid fa-house-chimney text-lg"></i>
+            <span class="text-[10px]">Aprende</span>
+        </button>
+        <button onclick="switchTab('simulator')" class="flex flex-col items-center space-y-1 text-sm font-semibold text-[#6c7086] hover:text-[#f38ba8] transition cursor-pointer" id="nav-simulator">
+            <i class="fa-solid fa-gauge-high text-lg"></i>
+            <span class="text-[10px]">Simulador</span>
+        </button>
+    </nav>
+
+    <script>
+        // DATA MODEL EXTRAÍDO DE LOS DOCUMENTOS ADJUNTOS
+        const courseData = [
+            {
+                id: 1,
+                tag: "Módulo 1 // Conceptos Clave",
+                title: "Estado vs. Nación: El Hack Mental",
+                analogy: "⚡ <strong>Hack Mental rápido para Francisca:</strong> Imagina que el <em>Estado</em> es el hardware o la consola de videojuegos (el territorio físico, cables y el sistema de reglas de la máquina) y la <em>Nación</em> es la comunidad online de jugadores conectados por la misma cultura e historia. ¡Un Estado puede albergar múltiples naciones dentro (Estados Plurinacionales)!",
+                text: "Basado en la doctrina del jurista <strong>André Hauriou</strong>, el Estado se define como la agrupación humana fijada en un territorio determinado con un orden social, político y jurídico. Posee 4 componentes estructurales obligatorios: <strong>Humano (Población), Territorial, Gubernamental y Soberano</strong>, todos alineados hacia un fin social único: la consecución del <strong>Bien Común</strong>.",
+                question: "¿Cuál es la diferencia fundamental entre el concepto de Estado y el de Nación según los contenidos analizados?",
+                options: [
+                    { text: "El Estado es la estructura político-jurídica asentada sobre un territorio institucionalizado, mientras que la Nación es el grupo humano unido por vínculos identitarios, culturales o históricos.", correct: true },
+                    { text: "No existe distinción alguna; ambos términos describen obligatoriamente un territorio con fronteras militarizadas.", correct: false },
+                    { text: "La Nación ejerce de forma exclusiva el poder de coerción física legítima del país, mientras que el Estado es un lazo meramente espiritual.", correct: false }
+                ],
+                explanation: "¡Correcto! El Estado constituye la organización jurídica y el aparato institucional del poder sobre un espacio soberano. La Nación representa el alma, la identidad, las costumbres y el lazo cultural de la comunidad humana, la cual puede coexistir con otras en un mismo Estado plurinacional."
+            },
+            {
+                id: 2,
+                tag: "Módulo 2 // Institucionalidad",
+                title: "Imperio de la Ley: Las Bases del Estado de Derecho",
+                analogy: "⚖️ <strong>Regla de Oro:</strong> En un Estado de Derecho real, ninguna autoridad ni el Presidente está por encima de la Constitución. Si un funcionario público abusa de su posición o gasta fondos de forma deshonesta, vulnera la ley y es sancionado. Es la máxima garantía de protección ciudadana.",
+                text: "Las bases esenciales del Estado de Derecho radican en la <strong>Supremacía Constitucional</strong> (la Constitución es la norma jerárquica superior), la <strong>Distribución del poder público</strong> en órganos autónomos para evitar tiranías, y el estricto cumplimiento de los principios de <strong>Probidad</strong> (conducta moral intachable y honesta) y <strong>Transparencia</strong> en el ejercicio de los cargos.",
+                question: "Si una autoridad pública chilena actúa fuera de las atribuciones que le confiere expresamente la ley, priorizando intereses particulares, ¿qué principios constitucionales se quiebran de inmediato?",
+                options: [
+                    { text: "El pluralismo doctrinario y el principio de soberanía económica.", correct: false },
+                    { text: "La Probidad administrativa y el principio de Legalidad y Responsabilidad de las autoridades.", correct: true },
+                    { text: "La autonomía absoluta de los cuerpos intermedios de la sociedad de consumo.", correct: false }
+                ],
+                explanation: "¡Exacto! El principio de Legalidad obliga a que todo órgano estatal actúe estrictamente dentro del marco del ordenamiento jurídico vigente. Sumado a esto, el principio de Probidad exige un desempeño honesto, leal y transparente, donde el interés general siempre prevalezca sobre los beneficios privados."
+            },
+            {
+                id: 3,
+                tag: "Módulo 3 // Derechos Humanos",
+                title: "Garantías Constitucionales y Mecanismos de Amparo",
+                analogy: "🧬 <strong>Evolución Activa:</strong> Los DDHH se dividen en generaciones: la <em>1ra Generación</em> resguarda los derechos civiles y políticos (ej. derecho a la vida), la <em>2da Generación</em> protege los económicos y sociales (ej. educación y salud) y la <em>3ra Generación</em> cuida a los pueblos (ej. medio ambiente sano). Son universales e inalienables.",
+                text: "El Artículo 19 de la Constitución chilena consagra estos derechos. Para asegurar su defensa efectiva frente a abusos, existen herramientas judiciales clave: el <strong>Recurso de Amparo</strong> (acción que protege de forma urgente la libertad personal y seguridad individual ante arrestos o detenciones arbitrarias) y el <strong>Recurso de Protección</strong> (mecanismo judicial ante infracciones a otros derechos como la igualdad ante la ley o la libertad de culto).",
+                question: "Caso de Estudio Real: Una estudiante asiste a su colegio portando su hiyab (velo tradicional). Un inspector le prohíbe la entrada argumentando que altera la uniformidad escolar. ¿Qué derecho protegido por la Constitución se está vulnerando prioritariamente?",
+                options: [
+                    { text: "El derecho al libre tránsito por las vías públicas urbanas.", correct: false },
+                    { text: "La libertad de conciencia, culto y el libre ejercicio de la religión.", correct: true },
+                    { text: "El derecho a la propiedad privada y resguardo de prendas textiles.", correct: false }
+                ],
+                explanation: "¡Sublime respuesta, Francisca! Forzar a una persona a despojarse de una prenda que responde a una convicción espiritual profunda infringe directamente la libertad de conciencia y de religión consagrada en la Constitución Política, la cual asegura la plena igualdad sin distinciones de credo u origen."
+            }
+        ];
+
+        const simulatorQuestions = [
+            {
+                q: "Respecto a las características del Estado de Derecho que rige en la República de Chile, ¿cuál de los siguientes enunciados define correctamente la relación entre las autoridades y el marco legal?",
+                options: [
+                    { text: "Los gobernantes ostentan la facultad discrecional de suspender la vigencia de las leyes ordinarias si el dinamismo social lo amerita.", correct: false },
+                    { text: "Tanto gobernantes como gobernados se encuentran sometidos de forma obligatoria a las normas constitucionales dictadas conforme a la ley, garantizando el orden institucional.", correct: true },
+                    { text: "El Poder Judicial cuenta con la prerrogativa de revocar unilateralmente mandatos de elección popular ante periodos de apatía ciudadana.", correct: false }
+                ]
+            },
+            {
+                q: "Uno de los objetivos del resguardo de la igualdad ante la ley en Chile es promover el 'pluralismo social y doctrinario'. ¿En qué consiste fundamentalmente este concepto dentro de una sociedad inclusiva?",
+                options: [
+                    { text: "El reconocimiento, aceptación y respeto irrestricto de las diversas visiones de mundo, ideologías, credos y posiciones que surgen en la sociedad civil.", correct: true },
+                    { text: "El diseño de sistemas de financiamiento electoral basados exclusivamente en el libre mercado y la plutocracia.", correct: false },
+                    { text: "La unificación obligatoria de los programas de los partidos políticos bajo una única doctrina estatal.", correct: false }
+                ]
+            },
+            {
+                q: "La Constitución mandata que los funcionarios públicos observen estrictamente el principio de 'Probidad'. Este principio se define textualmente en las pautas de estudio como:",
+                options: [
+                    { text: "Mantener en secreto absoluto todas las resoluciones y decretos dictados por los ministerios del Estado.", correct: false },
+                    { text: "Observar una conducta intachable y un desempeño honesto y leal de la función o cargo, con preeminencia del interés general sobre el particular.", correct: true },
+                    { text: "Asegurar el incremento patrimonial privado de los cuerpos intermedios del aparato público.", correct: false }
+                ]
+            },
+            {
+                q: "Si un ciudadano es privado de su libertad o sufre una perturbación en su seguridad individual mediante un arresto decretado sin orden judicial y fuera de los casos de flagrancia, ¿qué acción constitucional jurisdiccional idónea debe interponerse?",
+                options: [
+                    { text: "Recurso de Protección.", correct: false },
+                    { text: "Recurso de Amparo.", correct: true },
+                    { text: "Reclamación por desafección política ante el Tribunal Constitucional.", correct: false }
+                ]
+            },
+            {
+                q: "Considerando el binomio indisoluble entre democracia y derechos humanos, la pauta institucional del INDH señala que ante personas privadas de libertad en recintos penales:",
+                options: [
+                    { text: "Se suspende transitoriamente su condición de dignidad humana debido a la sanción penal del tribunal.", correct: false },
+                    { text: "Mantienen intacta la titularidad de sus derechos esenciales e inherentes, ya que los derechos humanos no se pierden ni suprimen bajo ninguna circunstancia.", correct: true },
+                    { text: "Sus derechos fundamentales quedan delegados en los partidos políticos que financian el distrito.", correct: false }
+                ]
+            }
+        ];
+
+        // CORE GLOBAL STATE
+        let globalXP = 0;
+        let streakDays = 0;
+        let currentModuleIndex = 0;
+        
+        let simulatorState = {
+            currentQuestionIdx: 0,
+            answers: [],
+            timer: null,
+            secondsLeft: 300
+        };
+
+        // STORYTELLING LOADER
+        function loadModule(idx) {
+            currentModuleIndex = idx;
+            const data = courseData[idx];
+            
+            document.getElementById("story-module-tag").innerText = data.tag;
+            document.getElementById("story-title").innerText = data.title;
+            
+            document.getElementById("story-content").innerHTML = `
+                <div class="bg-[#11111b] p-3.5 rounded-xl border border-[#313244] text-sm text-[#fab387] leading-relaxed">
+                    ${data.analogy}
+                </div>
+                <p class="text-xs leading-relaxed text-[#a6adc8] pt-2">
+                    ${data.text}
+                </p>
+            `;
+            
+            document.getElementById("btn-story-next").onclick = () => loadChallenge(idx);
+            switchTab("storytelling");
+        }
+
+        // CHALLENGE LOADER
+        function loadChallenge(idx) {
+            const data = courseData[idx];
+            document.getElementById("challenge-question").innerText = data.question;
+            document.getElementById("challenge-progress").style.width = "25%";
+            
+            const optionsBox = document.getElementById("challenge-options");
+            optionsBox.innerHTML = "";
+            
+            document.getElementById("challenge-feedback").classList.add("hidden"); 
+            
+            data.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-left bg-[#11111b] hover:bg-[#313244] border border-[#313244] p-3.5 rounded-xl text-xs font-semibold transition flex items-center space-x-3 text-[#cdd6f4] cursor-pointer";
+                btn.innerHTML = `
+                    <div class="w-5 h-5 rounded-full border border-[#45475a] flex items-center justify-center flex-shrink-0 text-[10px] font-bold bg-[#1e1e2e]">
+                        <i class="fa-regular fa-circle"></i>
+                    </div>
+                    <span class="block pr-2">${opt.text}</span>
+                `;
+                
+                btn.onclick = () => checkChallengeAnswer(opt, btn, data.explanation);
+                optionsBox.appendChild(btn);
+            });
+            
+            switchTab("challenge");
+        }
+
+        function checkChallengeAnswer(option, buttonElement, explanationText) {
+            const feedbackBox = document.getElementById("challenge-feedback");
+            const statusTitle = document.getElementById("feedback-status-title");
+            const expPara = document.getElementById("feedback-explanation");
+            
+            document.querySelectorAll("#challenge-options button").forEach(b => b.disabled = true);
+            
+            if (option.correct) {
+                globalXP += 50;
+                if (streakDays === 0) streakDays = 1; 
+                updateStats();
+                document.getElementById("challenge-progress").style.width = "100%";
+                
+                buttonElement.className = "w-full text-left bg-[#a6e3a1]/10 border-2 border-[#a6e3a1] p-3.5 rounded-xl text-xs font-semibold transition flex items-center space-x-3 text-[#a6e3a1]";
+                buttonElement.querySelector("div").innerHTML = "<i class='fa-solid fa-check'></i>";
+                buttonElement.querySelector("div").className = "w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold bg-[#a6e3a1] text-[#11111b]";
+                
+                feedbackBox.className = "p-4 rounded-xl border border-[#a6e3a1]/30 bg-[#a6e3a1]/5 space-y-2 block";
+                statusTitle.className = "flex items-center space-x-2 font-bold text-sm text-[#a6e3a1]";
+                statusTitle.innerHTML = "<i class='fa-solid fa-square-check'></i> <span>¡Dominio Excelente! (+50 XP)</span>";
+            } else {
+                buttonElement.className = "w-full text-left bg-[#f38ba8]/10 border-2 border-[#f38ba8] p-3.5 rounded-xl text-xs font-semibold transition flex items-center space-x-3 text-[#f38ba8]";
+                buttonElement.querySelector("div").innerHTML = "<i class='fa-solid fa-xmark'></i>";
+                buttonElement.querySelector("div").className = "w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold bg-[#f38ba8] text-[#11111b]";
+                
+                feedbackBox.className = "p-4 rounded-xl border border-[#f38ba8]/30 bg-[#f38ba8]/5 space-y-2 block";
+                statusTitle.className = "flex items-center space-x-2 font-bold text-sm text-[#f38ba8]";
+                statusTitle.innerHTML = "<i class='fa-solid fa-triangle-exclamation'></i> <span>Análisis impreciso</span>";
+            }
+            
+            expPara.innerHTML = explanationText;
+        }
+
+        // REPARACIÓN DEFINITIVA DEL SIMULADOR DE EXAMEN
+        function startSimulator() {
+            simulatorState.currentQuestionIdx = 0;
+            simulatorState.answers = [];
+            simulatorState.secondsLeft = 300; 
+            
+            document.getElementById("sim-start-panel").classList.add("hidden");
+            document.getElementById("sim-play-panel").classList.remove("hidden");
+            document.getElementById("sim-result-panel").classList.add("hidden");
+            
+            clearInterval(simulatorState.timer);
+            simulatorState.timer = setInterval(() => {
+                simulatorState.secondsLeft--;
+                let min = Math.floor(simulatorState.secondsLeft / 60);
+                let sec = simulatorState.secondsLeft % 60;
+                document.getElementById("sim-timer").innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+                
+                if (simulatorState.secondsLeft <= 0) {
+                    clearInterval(simulatorState.timer);
+                    endSimulator();
+                }
+            }, 1000);
+            
+            loadSimulatorQuestion();
+        }
+
+        function loadSimulatorQuestion() {
+            const idx = simulatorState.currentQuestionIdx;
+            const item = simulatorQuestions[idx];
+            
+            document.getElementById("sim-question-number").innerText = `Pregunta ${idx + 1} de ${simulatorQuestions.length}`;
+            document.getElementById("sim-question-text").innerText = item.q;
+            
+            const box = document.getElementById("sim-options-box");
+            box.innerHTML = "";
+            
+            item.options.forEach((opt) => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-left bg-[#11111b] hover:bg-[#313244] border border-[#313244] p-3.5 rounded-xl text-xs font-medium transition text-[#cdd6f4] cursor-pointer";
+                btn.innerText = opt.text;
+                btn.onclick = () => {
+                    simulatorState.answers.push(opt.correct);
+                    nextSimulatorStep();
+                };
+                box.appendChild(btn);
+            });
+        }
+
+        function nextSimulatorStep() {
+            simulatorState.currentQuestionIdx++;
+            if (simulatorState.currentQuestionIdx < simulatorQuestions.length) {
+                loadSimulatorQuestion();
+            } else {
+                clearInterval(simulatorState.timer);
+                endSimulator();
+            }
+        }
+
+        function endSimulator() {
+            document.getElementById("sim-play-panel").classList.add("hidden");
+            document.getElementById("sim-result-panel").classList.remove("hidden");
+            
+            const total = simulatorQuestions.length;
+            const correctCount = simulatorState.answers.filter(x => x === true).length;
+            
+            // FÓRMULA DE EVALUACIÓN CHILENA CORREGIDA (EXIGENCIA AL 60%)
+            let grade = 1.0;
+            const corte = total * 0.6; // 3 preguntas correctas
+            
+            if (correctCount < corte) {
+                grade = (correctCount / corte) * 3 + 1;
+            } else {
+                if (total === corte) {
+                    grade = 7.0;
+                } else {
+                    grade = ((correctCount - corte) / (total - corte)) * 3 + 4;
+                }
+            }
+            
+            const finalGradeStr = grade.toFixed(1);
+            document.getElementById("sim-final-grade").innerText = finalGradeStr;
+            document.getElementById("stat-score").innerText = `Nota: ${finalGradeStr}`;
+            
+            const circle = document.getElementById("sim-score-circle");
+            const vTitle = document.getElementById("sim-verdict-title");
+            const vDesc = document.getElementById("sim-verdict-desc");
+            
+            if (grade >= 6.0) {
+                circle.className = "w-32 h-32 rounded-full border-4 border-[#a6e3a1] flex flex-col justify-center items-center mx-auto shadow-inner bg-[#11111b] text-[#a6e3a1]";
+                vTitle.className = "text-sm font-semibold text-[#a6e3a1]";
+                vTitle.innerText = "¡Rendimiento Excelente! 🏆";
+                vDesc.innerText = "Dominas con precisión el Estado de Derecho, las bases institucionales y las aplicaciones de la probidad pública. ¡Vas directo a la calificación máxima!";
+                globalXP += 150;
+                if(streakDays === 0) streakDays = 1;
+            } else if (grade >= 4.0) {
+                circle.className = "w-32 h-32 rounded-full border-4 border-[#f9e2af] flex flex-col justify-center items-center mx-auto shadow-inner bg-[#11111b] text-[#f9e2af]";
+                vTitle.className = "text-sm font-semibold text-[#f9e2af]";
+                vTitle.innerText = "Aprobado (Nivel Medio) 📋";
+                vDesc.innerText = "Posees las nociones básicas bien estructuradas, pero aún confundes algunos mecanismos legales específicos. Recomiendo revisar las analogías de DDHH.";
+                globalXP += 60;
+                if(streakDays === 0) streakDays = 1;
+            } else {
+                circle.className = "w-32 h-32 rounded-full border-4 border-[#f38ba8] flex flex-col justify-center items-center mx-auto shadow-inner bg-[#11111b] text-[#f38ba8]";
+                vTitle.className = "text-sm font-semibold text-[#f38ba8]";
+                vTitle.innerText = "Bajo el mínimo esperado 🛑";
+                vDesc.innerText = "Francisca, se detectaron confusiones conceptuales críticas. Te sugerimos volver a interactuar con las micro-historias activas de los módulos.";
+                globalXP += 10; 
+            }
+            
+            updateStats();
+        }
+
+        // SPA TAB SWITCHER
+        function switchTab(tabId) {
+            document.getElementById("tab-dashboard").classList.add("hidden");
+            document.getElementById("tab-storytelling").classList.add("hidden");
+            document.getElementById("tab-challenge").classList.add("hidden");
+            document.getElementById("tab-simulator").classList.add("hidden");
+            
+            document.getElementById(`tab-${tabId}`).classList.remove("hidden");
+            
+            // Si regresa al dashboard o sale del simulador sin terminar, limpiar el timer
+            if (tabId !== 'simulator') {
+                clearInterval(simulatorState.timer);
+                document.getElementById("sim-start-panel").classList.remove("hidden");
+                document.getElementById("sim-play-panel").classList.add("hidden");
+                document.getElementById("sim-result-panel").classList.add("hidden");
+                document.getElementById("sim-timer").innerText = "05:00";
+            }
+            
+            const navDash = document.getElementById("nav-dashboard");
+            const navSim = document.getElementById("nav-simulator");
+            
+            navDash.className = "flex flex-col items-center space-y-1 text-sm font-semibold text-[#6c7086]";
+            navSim.className = "flex flex-col items-center space-y-1 text-sm font-semibold text-[#6c7086]";
+            
+            if (tabId === 'dashboard') navDash.className = "flex flex-col items-center space-y-1 text-sm font-semibold text-[#89b4fa]";
+            if (tabId === 'simulator') navSim.className = "flex flex-col items-center space-y-1 text-sm font-semibold text-[#f38ba8]";
+        }
+
+        // GAMIFIED METRICS UPDATER
+        function updateStats() {
+            document.getElementById("stat-xp").innerText = `${globalXP} XP`;
+            document.getElementById("stat-streak").innerText = `${streakDays} Días`;
+            
+            const streakIcon = document.getElementById("streak-icon");
+            if (streakDays > 0) {
+                streakIcon.classList.add("animate-pulse");
+            } else {
+                streakIcon.classList.remove("animate-pulse");
+            }
+
+            const level = Math.floor(globalXP / 500) + 1;
+            const currentLevelXP = globalXP % 500;
+            const progressPercentage = (currentLevelXP / 500) * 100;
+            
+            const levelTitles = {
+                1: "Nivel 1: Postulante Cívico",
+                2: "Nivel 2: Constituyente Jr.",
+                3: "Nivel 3: Fiscal de la República",
+                4: "Nivel 4: Magistrado Supremo"
+            };
+            
+            document.getElementById("level-title").innerText = levelTitles[level] || `Nivel ${level}: Erudito Cívico`;
+            document.getElementById("xp-fraction").innerText = `${currentLevelXP} / 500 XP`;
+            document.getElementById("dashboard-xp-bar").style.width = `${progressPercentage}%`;
+        }
+
+        window.onload = () => {
+            updateStats();
+        };
+    </script>
+</body>
+</html>
